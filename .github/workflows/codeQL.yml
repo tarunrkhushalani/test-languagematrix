@@ -5,6 +5,30 @@ on:
     branches: [main]
 
 jobs:
+
+  analyze:
+    name: Analyze
+    runs-on: ubuntu-latest
+    
+    strategy:
+      fail-fast: false
+      matrix:
+        language: ['javascript', 'python']
+
+    
+    steps:
+          - name: Checkout repository
+            uses: actions/checkout@v4
+    
+          - name: Set up ${{ matrix.language }}
+            uses: actions/setup-${{ matrix.language }}@v4
+    
+          - name: Run analysis
+            run: echo "Analyzing ${{ matrix.language }} code"
+     
+   
+
+        
   CodeQL-Build:
     runs-on: ubuntu-latest
 
@@ -13,6 +37,8 @@ jobs:
       security-events: write
       actions: read
       contents: read
+
+    
 
     steps:
       - name: Checkout repository
